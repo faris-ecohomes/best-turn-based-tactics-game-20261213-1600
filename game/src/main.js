@@ -7,7 +7,7 @@ import { reachableTiles, attackRingTiles, pathTo, unitAt, manhattan, inWeaponRan
 import { previewAttack } from './flank-and-morale.js';
 import {
   newBattle, activeUnit, moveActiveTo, attackTarget, useAbility, waitActive,
-  endActivation, fleeRouted, checkBattleEnd, generateField,
+  endActivation, fleeRouted, checkBattleEnd, generateField, faceActiveToward,
 } from './turn-engine.js';
 import { enemyIntent, suggestFix, runEnemyActivation } from './enemy-commander.js';
 import { renderBattle } from './board-renderer.js';
@@ -238,6 +238,8 @@ document.addEventListener('keydown', (event) => {
     state.hoverId = next.id;
     state.cursor = { x: next.x, y: next.y };
     render();
+  } else if (key === 'f' && unit && unit.side === 'P') {
+    if (faceActiveToward(state, state.cursor.x, state.cursor.y)) render();
   } else if (key === 'escape') {
     state.mode = 'move';
     render();
@@ -294,7 +296,7 @@ function setupShot(name) {
     place('longshot', 'P', 4, 6);
     place('alchemist', 'P', 5, 6);
     place('medic', 'P', 4, 4);
-    const bruteTarget = place('bulwark', 'E', 9, 3, { hp: 26, guard: 11, morale: 34, facing: 'W' });
+    const bruteTarget = place('bulwark', 'E', 9, 3, { hp: 26, guard: 11, morale: 34, facing: 'E' });
     place('lancer', 'E', 9, 1, { hp: 22 });
     place('longshot', 'E', 10, 0);
     place('alchemist', 'E', 9, 5, { hp: 15, morale: 28 });
@@ -312,7 +314,7 @@ function setupShot(name) {
     setActive(scout, bruteTarget);
   } else if (name === 'rout') {
     state = newBattle(5);
-    const alchemist = place('alchemist', 'P', 5, 4, { facing: 'N' });
+    const alchemist = place('alchemist', 'P', 6, 4, { facing: 'N' });
     place('lancer', 'P', 6, 3, { hp: 21, facing: 'N' });
     place('bulwark', 'P', 4, 3, { facing: 'N' });
     place('longshot', 'P', 3, 6);

@@ -65,7 +65,7 @@ main { display: flex; gap: 10px; align-items: flex-start; }
 .token.active { outline: 3px solid #ffd166; box-shadow: 0 0 12px #ffd166; }
 .token.hovered { outline: 3px solid #ffffff; }
 .token.routed { background: rgba(150, 115, 25, 0.95); border-style: dashed; }
-.silhouette { width: 30px; height: 30px; fill: #ffffff; stroke: rgba(0,0,0,0.45); stroke-width: 2; }
+.silhouette { width: 25px; height: 25px; fill: #ffffff; stroke: rgba(0,0,0,0.45); stroke-width: 2; }
 .facing { position: absolute; right: 1px; top: 0; font-size: 11px; color: #ffd166; }
 .affix-star { position: absolute; left: 1px; top: 0; font-size: 11px; color: #ffe066; }
 .hpbar, .moralebar { display: block; height: 5px; background: rgba(0,0,0,0.55); border-radius: 3px; margin: 1px 3px 0; }

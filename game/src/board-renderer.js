@@ -32,8 +32,8 @@ function unitToken(state, unit) {
     (unit.affix ? '<span class="affix-star">★</span>' : '') +
     '<span class="hpbar"><i style="width:' + hpPct + '%"></i></span>' +
     '<span class="moralebar"><i style="width:' + moralePct + '%"></i></span>' +
-    '<span class="token-label">' + cls.glyph + ' ' + unit.hp +
-    (unit.guard > 0 ? ' ⛨' + unit.guard : '') + '</span>' +
+    '<span class="token-label">' + cls.glyph + ' ' + unit.hp + 'hp' +
+    (unit.guard > 0 ? ' G' + unit.guard : '') + '</span>' +
     (unit.routed ? '<span class="rout-tag">ROUTING!</span>' : '') +
     '</div>';
 }
@@ -101,7 +101,7 @@ function unitCardHtml(state) {
   return '<div class="unit-card"><span class="panel-title">' +
     (u.side === 'P' ? 'YOUR ACTIVATION' : 'ENEMY ACTIVATION') + '</span>' +
     '<h2>' + esc(u.name) + '</h2>' +
-    '<p class="stats">HP ' + u.hp + '/' + u.maxHp + ' · guard ⛨' + u.guard +
+    '<p class="stats">HP ' + u.hp + '/' + u.maxHp + ' · guard G' + u.guard +
     ' · morale ' + Math.max(0, u.morale) + ' · move ' + u.move +
     ' · range ' + cls.rangeMin + '-' + cls.rangeMax + ' · dmg ' + cls.damage +
     ' · ' + esc(cls.weapon) + '</p>' +
@@ -155,6 +155,7 @@ export function renderBattle(state, ui) {
     endBanner +
     '<div class="log-box"><span class="panel-title">BATTLE LOG</span><ul>' + log + '</ul></div>' +
     '<div class="controls">Click tile = move · click foe = attack · ⚡ ability · ' +
-    'WASD/arrows cursor · Enter confirm · Space wait · E end · Tab next foe preview</div>' +
+    'WASD/arrows cursor · Enter confirm · F face cursor (guard holds that way) · ' +
+    'Space wait · E end · Tab next foe preview</div>' +
     '</aside></main>';
 }

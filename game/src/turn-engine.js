@@ -221,6 +221,19 @@ export function useAbility(state, target) {
   return true;
 }
 
+// Turning to face a threat is free once per activation: guard only holds
+// against the front, so facing is a real defensive decision.
+export function faceActiveToward(state, x, y) {
+  const unit = activeUnit(state);
+  if (!unit || state.facedThisActivation) return false;
+  const next = facingToward(unit, { x, y });
+  if (next === unit.facing) return false;
+  unit.facing = next;
+  state.facedThisActivation = true;
+  state.log.push(unit.name + ' turns to face the threat — guard now holds that way.');
+  return true;
+}
+
 export function waitActive(state) {
   const unit = activeUnit(state);
   unit.morale = Math.min(unit.maxMorale, unit.morale + 8);
@@ -265,6 +278,7 @@ export function fleeRouted(state, unit) {
 export function endActivation(state) {
   state.moved = false;
   state.acted = false;
+  state.facedThisActivation = false;
   state.mode = 'move';
   state.bonusMove = 0;
   state.hoverId = null;
