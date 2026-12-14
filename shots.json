@@ -1,5 +1,1 @@
-[
-  { "name": "1-cover.png", "query": "?shot=cover" },
-  { "name": "2-flank.png", "query": "?shot=flank" },
-  { "name": "3-rout.png", "query": "?shot=rout" }
-]
+[{"name":"1-cover.png","query":"?shot=cover"},{"name":"2-flank.png","query":"?shot=flank"},{"name":"3-rout.png","query":"?shot=rout"},{"name":"4-victory.png","query":"?shot=victory"}]
